@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#176b45" />
+  <meta name="description" content="Food Fitness — marmitas equilibradas, saborosas e práticas." />
+  <title>Food Fitness | Sabor, Saúde e Equilíbrio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Food Fitness início">
+      <div class="brand-mark">FF</div>
+      <div><strong>FOOD <span>FITNESS</span></strong><small>SABOR, SAÚDE E EQUILÍBRIO</small></div>
+    </a>
+    <nav><a href="#cardapio">Cardápio</a><a href="#como-funciona">Como funciona</a></nav>
+    <button class="cart-button" id="open-cart">Meu pedido <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> COMIDA DE VERDADE, ROTINA MAIS LEVE</span>
+        <h1>Seu dia mais leve.<br><em>Sua alimentação</em><br>mais equilibrada.</h1>
+        <p>Marmitas fitness de 500 ml, preparadas com carinho para deixar sua rotina mais prática e saborosa.</p>
+        <a class="primary-button" href="#cardapio">Ver cardápio de hoje <span>→</span></a>
+        <div class="hero-note"><span>✓</span> Cardápio fresco todos os dias</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle"></div>
+        <div class="food-photo" role="img" aria-label="Marmita saudável com arroz, frango e vegetais"></div>
+        <div class="floating-card"><span>🥗</span><div><b>500 ml</b><small>Porção prática e equilibrada</small></div></div>
+        <div class="leaf leaf-one">✳</div><div class="leaf leaf-two">✳</div>
+      </div>
+    </section>
+
+    <section class="daily-section" id="cardapio">
+      <div class="section-heading">
+        <div><span class="eyebrow">ESCOLHA DO DIA</span><h2>Cardápio disponível</h2><p>Um prato especial por dia. Confira o que está sendo preparado hoje.</p></div>
+        <div class="today-pill"><span class="live-dot"></span><span id="today-label">Cardápio de hoje</span></div>
+      </div>
+      <div id="menu-content" class="menu-card"></div>
+      <p class="schedule-note" id="schedule-note"></p>
+    </section>
+
+    <section class="how-section" id="como-funciona">
+      <span class="eyebrow">SIMPLES ASSIM</span><h2>Comida boa, sem complicação.</h2>
+      <div class="steps">
+        <article><b>01</b><div class="step-icon">🍽️</div><h3>Veja o prato do dia</h3><p>Nosso cardápio muda diariamente, com uma opção especial.</p></article>
+        <article><b>02</b><div class="step-icon">🛍️</div><h3>Faça seu pedido</h3><p>Escolha a quantidade e informe seus dados de entrega.</p></article>
+        <article><b>03</b><div class="step-icon">💚</div><h3>Receba com praticidade</h3><p>Escolha como pagar e aguarde a confirmação do pedido.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand">FOOD <span>FITNESS</span></div><p>Sabor, Saúde e Equilíbrio!</p><small>© <span id="year"></span> Food Fitness. Todos os direitos reservados.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Meu pedido">
+    <div class="drawer-head"><div><span class="eyebrow">SEU PEDIDO</span><h2>Minha sacola</h2></div><button id="close-cart" class="icon-button" aria-label="Fechar">×</button></div>
+    <div id="cart-items" class="cart-items"><p class="empty-cart">Sua sacola está vazia.</p></div>
+    <div class="cart-total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+    <form id="checkout-form" class="checkout-form">
+      <h3>Dados para entrega</h3>
+      <label>Nome completo<input name="name" required placeholder="Seu nome"></label>
+      <label>WhatsApp<input name="phone" required placeholder="(00) 00000-0000"></label>
+      <label>Endereço de entrega<textarea name="address" required rows="2" placeholder="Rua, número e bairro"></textarea></label>
+      <label>Forma de pagamento<select name="payment" required><option value="">Selecione</option><option>Dinheiro</option><option>Pix</option><option>Cartão de débito</option><option>Cartão de crédito</option></select></label>
+      <label class="change-field" id="change-field">Precisa de troco? (opcional)<input name="change" placeholder="Troco para quanto?"></label>
+      <label>Observações (opcional)<textarea name="notes" rows="2" placeholder="Alguma informação importante?"></textarea></label>
+      <button class="primary-button submit-button" type="submit">Enviar pedido demonstrativo <span>→</span></button>
+      <small class="demo-warning">Demonstração: o pedido ainda não será enviado nem cobrado.</small>
+    </form>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="cardapio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
