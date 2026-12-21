@@ -3,8 +3,14 @@
   const days = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
   const money = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const now = new Date();
-  const weekday = now.getDay();
-  const minutes = now.getHours() * 60 + now.getMinutes();
+  const saoPauloParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo", weekday: "short", hour: "2-digit",
+    minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(now);
+  const part = type => saoPauloParts.find(item => item.type === type)?.value;
+  const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const weekday = weekdayMap[part("weekday")];
+  const minutes = Number(part("hour")) * 60 + Number(part("minute"));
   const cutoff = 14 * 60;
   const opening = 15 * 60;
 
@@ -27,7 +33,7 @@
   const $ = id => document.getElementById(id);
   const menu = $("menu-content");
   let cart = [];
-  $("year").textContent = now.getFullYear();
+  $("year").textContent = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", year: "numeric" }).format(now);
   $("today-label").textContent = targetDay ? "Cardápio de " + days[targetDay] : "Pedidos fechados";
 
   if (isOpen && meal) {
@@ -46,7 +52,7 @@
       : "Cardápio liberado antecipadamente para o próximo dia.";
   } else {
     menu.innerHTML = `<div class="closed-state"><span>🕒</span><h3>Cardápio fechado no momento</h3><p>De segunda a sexta, os pedidos do dia encerram às 14h. O próximo cardápio abre às 15h do dia anterior. No domingo, às 15h, abre o cardápio de segunda.</p></div>`;
-    $("schedule-note").textContent = "Horário local do navegador. Para a operação, configure o dispositivo no horário de Brasília.";
+    $("schedule-note").textContent = "Horário de Brasília (America/Sao_Paulo).";
   }
 
   function renderCart() {
